@@ -117,19 +117,6 @@ export function Progress({ parts = [] }: { parts?: string[] }) {
           lede="Everything you have ticked across the plan, the checklist and the library, in one place. It is saved in this browser only."
         />
 
-        <section data-nav aria-label="Summary" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Stat label="Plan topics" value={plan.done} max={plan.total} note={planName(plan.id)} href={planHref(plan)} />
-          <Stat
-            label="Checklist"
-            value={checklist.done.length}
-            max={checklist.total}
-            note={track === "a" ? "Track A proof of work" : "Track B first steps"}
-            href={pageHref("ready", track)}
-          />
-          <Stat label="Habits" value={data.habits.done.length} max={data.habits.total} note="Ways to multiply your work" href={planHref(data.plans[0])} />
-          <Stat label="Library topics" value={libraryCount} note="roadmap.sh topics ticked" href={pageHref("library", "roadmaps")} />
-        </section>
-
         <ShareProgress data={data} plan={plan} openAtStart={parts[0] === "share"} />
 
         <section aria-labelledby="progress-done-title" className="mt-24 sm:mt-32">
@@ -143,7 +130,26 @@ export function Progress({ parts = [] }: { parts?: string[] }) {
             }
             note="Every topic, checklist item, habit and library topic you have ticked, grouped by where you ticked it."
           />
-          {anything ? <DoneLists data={data} /> : <Empty />}
+          {/* Summary beside the list on wide screens (sticky while the list scrolls), above it on phones. */}
+          <div className="grid gap-6 lg:grid-cols-12">
+            <aside
+              data-nav
+              aria-label="Summary"
+              className="grid gap-4 self-start sm:grid-cols-2 lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9 lg:row-start-1"
+            >
+              <Stat label="Plan topics" value={plan.done} max={plan.total} note={planName(plan.id)} href={planHref(plan)} />
+              <Stat
+                label="Checklist"
+                value={checklist.done.length}
+                max={checklist.total}
+                note={track === "a" ? "Track A proof of work" : "Track B first steps"}
+                href={pageHref("ready", track)}
+              />
+              <Stat label="Habits" value={data.habits.done.length} max={data.habits.total} note="Ways to multiply your work" href={planHref(data.plans[0])} />
+              <Stat label="Library topics" value={libraryCount} note="roadmap.sh topics ticked" href={pageHref("library", "roadmaps")} />
+            </aside>
+            <div className="lg:col-span-8 lg:col-start-1 lg:row-start-1">{anything ? <DoneLists data={data} /> : <Empty />}</div>
+          </div>
         </section>
       </div>
       <NextPage to="plan" title="Back to your plan" note="Pick up where you left off, one month or stage at a time." />
@@ -163,11 +169,11 @@ function Stat({ label, value, max, note, href }: { label: string; value: number;
   return (
     <a
       href={href}
-      className="group flex flex-col rounded-card border border-edge bg-card p-6 shadow-1 transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-line-strong motion-reduce:hover:translate-y-0"
+      className="group flex flex-col rounded-card border border-edge bg-card p-5 shadow-1 transition-[border-color,translate] duration-300 hover:-translate-y-0.5 hover:border-line-strong motion-reduce:hover:translate-y-0"
     >
       <span className="font-mono text-label font-normal text-ink-3">{label}</span>
       <span className="mt-3 flex items-baseline gap-2">
-        <span className="font-display text-display-l tabular-nums text-ink">{value}</span>
+        <span className="font-display text-display-m tabular-nums text-ink">{value}</span>
         {max !== undefined && <span className="font-mono text-label tabular-nums text-ink-3">/ {max}</span>}
       </span>
       {pct !== null && (
@@ -182,7 +188,7 @@ function Stat({ label, value, max, note, href }: { label: string; value: number;
           <span className="block h-full rounded-full bg-accent transition-[width] duration-700 ease-silk" style={{ width: `${pct}%` }} />
         </span>
       )}
-      <span className="mt-4 text-sm text-ink-2 group-hover:text-ink">{note}</span>
+      <span className="text-pretty mt-3 text-sm text-ink-2 group-hover:text-ink">{note}</span>
     </a>
   );
 }
@@ -401,7 +407,7 @@ function DoneLists({ data }: { data: Progress }) {
   const plans = data.plans.filter((p) => p.done > 0);
   const checks = (["a", "b"] as Track[]).filter((t) => data.checklist[t].done.length > 0);
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-6 xl:grid-cols-2">
       {plans.map((p) => (
         <Group key={p.id} title={`${planName(p.id)} plan`} count={`${p.done} / ${p.total} topics`}>
           {p.steps
