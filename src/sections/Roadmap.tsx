@@ -420,7 +420,7 @@ function TrackA({ plan: route }: { plan: PlanA }) {
         <SubHead
           n="A.2"
           title="Month by month"
-          note="The same six months in detail. The bar on each month shows how much AI you use: none in month one, more each month after. Apply each month in your current job or in side projects — the plan uses React, TypeScript and Tailwind."
+          note="The same six months in detail. The label on each month shows how much AI you use: none in month one, more each month after. The bar fills as you tick that month's topics. Apply each month in your current job or in side projects — the plan uses React, TypeScript and Tailwind."
         />
 
         <ol aria-label="Phases" className="mb-3 grid grid-cols-6 gap-x-2">
@@ -459,8 +459,11 @@ function TrackA({ plan: route }: { plan: PlanA }) {
                   {aiPolicyLabel[x.aiPolicy]}
                 </span>
                 <span aria-hidden className="mt-3 flex gap-0.5 sm:gap-1">
-                  {plan.slice(1).map((_, k) => (
-                    <span key={k} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${k < i ? (on ? "bg-accent" : "bg-ink-3") : "bg-line"}`} />
+                  {Array.from({ length: steps[i].total }, (_, k) => (
+                    <span
+                      key={k}
+                      className={`h-1 flex-1 rounded-full transition-colors duration-500 ${k < steps[i].done ? (on || steps[i].done === steps[i].total ? "bg-accent" : "bg-ink-3") : "bg-line"}`}
+                    />
                   ))}
                 </span>
                 <StepTally step={steps[i]} next={next?.label === steps[i].label} compact />
