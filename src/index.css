@@ -1217,3 +1217,63 @@ em,
     transition-property: color, background-color, border-color, opacity, stroke-dashoffset !important;
   }
 }
+
+/* Share band illustration: one lit node passes light along branches that grow outward. Static when motion is reduced. */
+.share-art .sa-pulse {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .share-art .sa-path {
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 1100ms var(--ease-silk) var(--d, 0ms);
+  }
+  .share-art .sa-node {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    transition:
+      opacity 600ms var(--ease-silk) var(--d, 0ms),
+      scale 700ms var(--spring) var(--d, 0ms);
+  }
+  .share-art:not([data-on]) .sa-path {
+    stroke-dashoffset: 1;
+  }
+  .share-art:not([data-on]) .sa-node {
+    opacity: 0;
+    scale: 0.4;
+  }
+  .share-art[data-on] .sa-pulse {
+    stroke-dasharray: 0.08 1;
+    animation: share-flow 3.6s var(--ease-silk) calc(var(--d, 0ms) + 1400ms) infinite;
+  }
+  .share-art[data-on] .sa-ring {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: share-ripple 3.6s var(--ease-silk) 1200ms infinite;
+  }
+}
+@keyframes share-flow {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0.08;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes share-ripple {
+  0% {
+    opacity: 0.5;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 2.2;
+  }
+}

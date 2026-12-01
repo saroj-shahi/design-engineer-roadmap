@@ -941,7 +941,7 @@ export function readStoredTrack(): Track | null {
    of view inside a place (track, month, stage, role) calls navigate(…, { replace: true }).
    Old single-page anchors still resolve through `legacy`. */
 
-export type Page = "home" | "jobs" | "roles" | "plan" | "ready" | "library" | "sources";
+export type Page = "home" | "jobs" | "roles" | "plan" | "ready" | "library" | "sources" | "progress";
 /** `nav: false` keeps a page out of the top nav (it is linked from the footer and search instead). */
 export const pages: { id: Page; label: string; title: string; nav?: boolean }[] = [
   { id: "home", label: "Start", title: "Start here" },
@@ -951,6 +951,7 @@ export const pages: { id: Page; label: string; title: string; nav?: boolean }[] 
   { id: "ready", label: "Checklist", title: "How do I know I'm ready?" },
   { id: "library", label: "Library", title: "Reference library" },
   { id: "sources", label: "Sources", title: "Sources and method", nav: false },
+  { id: "progress", label: "My progress", title: "My progress", nav: false },
 ];
 /** The six pages in the top nav, in reading order. */
 export const navPages = pages.filter((p) => p.nav !== false);

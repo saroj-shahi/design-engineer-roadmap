@@ -3,6 +3,7 @@ import { Nav } from "./components/Nav";
 import { cardLink, ActionLink, actionClass, navPages, pageHref, pages, planFromParts, useRevealObserver, useRoute, type Route } from "./components/ui";
 import { Home } from "./pages/Home";
 import { Footer } from "./sections/Footer";
+import { ShareBand } from "./sections/ShareBand";
 
 const Jobs = lazy(() => import("./pages/Jobs").then((m) => ({ default: m.Jobs })));
 const Roles = lazy(() => import("./pages/Roles").then((m) => ({ default: m.Roles })));
@@ -10,6 +11,7 @@ const Plan = lazy(() => import("./pages/Plan").then((m) => ({ default: m.Plan })
 const Ready = lazy(() => import("./pages/Ready").then((m) => ({ default: m.Ready })));
 const Library = lazy(() => import("./pages/Library").then((m) => ({ default: m.Library })));
 const Sources = lazy(() => import("./pages/Sources").then((m) => ({ default: m.Sources })));
+const Progress = lazy(() => import("./pages/Progress").then((m) => ({ default: m.Progress })));
 
 const BASE = import.meta.env.BASE_URL || "/";
 
@@ -145,10 +147,12 @@ export default function App() {
                 {route.page === "ready" && <Ready parts={route.parts} />}
                 {route.page === "library" && <Library shelf={route.parts[0]} term={route.parts[1]} />}
                 {route.page === "sources" && <Sources />}
+                {route.page === "progress" && <Progress parts={route.parts} />}
               </Suspense>
             )}
           </ErrorBoundary>
         </main>
+        <ShareBand />
         <Footer />
       </div>
     </>
@@ -215,6 +219,8 @@ function descriptionFor(route: Route) {
       if (route.parts[0] === "leads")
         return "For design leads: when to upskill your team and when to hire, what to ask for in a job post, and how to interview for design and code.";
       return "Compare the Design Engineer, Meta-Designer and Agentic Experience (AX) Designer roles: what each one makes, where it's in demand, and how it cuts the slow back-and-forth between designers and developers.";
+    case "progress":
+      return "Everything you have ticked in the Design Engineer Field Guide in one place, and a personal card to share your progress with the community.";
     case "plan":
       return "Follow a six-month plan for working designers (Track A) or a four-stage plan for people starting out (Track B), with paired roadmap.sh topics.";
     case "ready":

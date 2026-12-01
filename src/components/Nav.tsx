@@ -13,6 +13,7 @@ const pageGlyph: Record<Page, GlyphName> = {
   ready: "check",
   library: "library",
   sources: "library",
+  progress: "check",
 };
 
 /** Drives the reading progress bar directly via ref so scrolling never re-renders Nav. */
@@ -92,7 +93,22 @@ export function Nav({ page }: { page: Page | null }) {
           })}
         </nav>
 
-        <div className="flex items-center justify-end gap-1 self-stretch">
+        <div className="flex items-center justify-end gap-2 self-stretch">
+          <a
+            href={`${rootPrefix}${pageHref("progress")}`}
+            aria-current={page === "progress" ? "page" : undefined}
+            title="My progress"
+            className={`group flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-3 text-sm transition-colors ${
+              page === "progress" ? "border-accent bg-accent-soft text-accent-ink" : "border-edge text-ink-2 hover:border-line-strong hover:text-ink"
+            }`}
+          >
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4 shrink-0">
+              <circle cx="12" cy="12" r="8.5" opacity="0.35" />
+              <path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5" stroke="var(--accent)" strokeLinecap="round" />
+              <path d="M8.5 12.2l2.4 2.4 4.6-5" strokeLinecap="square" />
+            </svg>
+            <span className="sr-only sm:not-sr-only">My progress</span>
+          </a>
           <FindDialog />
         </div>
       </div>
