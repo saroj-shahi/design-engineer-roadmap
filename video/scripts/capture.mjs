@@ -1,15 +1,16 @@
-// Records the raw screen footage for the launch video (brag-output/remotion), one shot after another.
-// Usage (from the repo root):
-//   npm run build && npx vite preview --port 4173 --strictPort &
-//   node brag-output/blueprint/capture.mjs [baseURL]
-// Output: brag-output/blueprint/out/raw.webm (1920×1080) plus one still per shot for checking.
-import { chromium } from "@playwright/test";
+// Records the site footage for the launch video, one shot after another, and converts it for Remotion.
+// Usage: start the site preview from the repo root (npm run build && npx vite preview --port 4173 --strictPort),
+// then run `npm run capture` here (or `npm run video:capture` from the repo root). Optional argument: base URL.
+// Output: public/capture.mp4 (1920×1080, 30 fps), plus out/capture/raw.webm and one still per shot for checking.
+import { chromium } from "@playwright/test"; // resolved from the site's node_modules
+import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BASE = process.argv[2] ?? "http://localhost:4173";
-const OUT = join(dirname(fileURLToPath(import.meta.url)), "out");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = join(ROOT, "out", "capture");
 const W = 1920;
 const H = 1080;
 
@@ -198,4 +199,7 @@ await browser.close();
 
 const video = readdirSync(OUT).find((f) => f.endsWith(".webm"));
 if (video) renameSync(join(OUT, video), join(OUT, "raw.webm"));
-console.log(`Saved ${join(OUT, "raw.webm")}`);
+// Constant 30 fps with frequent keyframes, so Remotion can seek it precisely.
+const mp4 = join(ROOT, "public", "capture.mp4");
+execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", join(OUT, "raw.webm"), "-r", "30", "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", "-g", "15", "-an", mp4]);
+console.log(`Saved ${mp4}`);

@@ -36,6 +36,7 @@ Always run `npm run typecheck` (or `npm run build`) after edits.
 - `src/data/research.ts`: Single source of truth for all statistics, roles, plans, checklists, skills, tooling, protocols, sources, and glossary.
 - `src/data/roadmaps.ts`: Structured `roadmap.sh` curricula (8 core syllabi + companion skill roadmaps) shared between `PlanRoadmapBase` and `Library → Roadmaps`.
 - `src/index.css`: Design tokens (one dark Plum Dusk set), `@theme` scales (text, radii, shadows, animations) for Tailwind utilities, typography wrapping rules, and reduced-motion-safe animations.
+- `video/`: The launch video, a separate Remotion project with its own `package.json`, lint and Prettier config (root lint and format checks skip it). `src/Composition.tsx` holds the scenes, `scripts/` records the site footage (`capture.mjs`) and makes the ElevenLabs narration and music. Run it with `npm run video` from the root; see the README's "Launch video" section. Re-record with `npm run video:capture` after visible site changes, and check each shot's `from` time still matches.
 
 ## Non-negotiable content rules
 

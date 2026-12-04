@@ -30,9 +30,9 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
-    "capture": "node ../blueprint/capture.mjs && ffmpeg -y -loglevel error -i ../blueprint/out/raw.webm -r 30 -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -g 15 -an public/capture.mp4",
-    "narration": "node narration.mjs",
-    "music": "node music.mjs",
+    "capture": "node scripts/capture.mjs",
+    "narration": "node scripts/narration.mjs",
+    "music": "node scripts/music.mjs",
     "render": "remotion render LaunchVideo out/launch-video.mp4"
   },
   "allowScripts": {

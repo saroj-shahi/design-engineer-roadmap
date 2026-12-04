@@ -11,8 +11,8 @@ import {
 } from "./scenes";
 import vo from "./vo.json";
 
-// Shot start times (`from`) are seconds into public/capture.mp4, recorded by brag-output/blueprint/capture.mjs.
-// Lines follow the voiceover script in the blueprint, spoken by the ElevenLabs narration (narration.mjs); the Plan subtitle shows its first sentence.
+// Shot start times (`from`) are seconds into public/capture.mp4, recorded by scripts/capture.mjs.
+// Lines follow the voiceover script, spoken by the ElevenLabs narration (scripts/narration.mjs); the Plan subtitle shows its first sentence.
 const T = 12; // cross-fade length in frames
 
 // Scene lengths in seconds, in order. They set the cuts and tell the music when to duck under the narration.

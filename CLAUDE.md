@@ -27,6 +27,7 @@ See **[AGENTS.md](AGENTS.md)** for full cross-agent instructions and **[DESIGN.m
 - `src/components/*`: interactive diagrams & widgets (`Nav` with `BrandMark`, `QuickFind` (⌘K search), `HeroStage`, `MarketShiftChart`, `ArchetypeVenn`, `HandoffFlow`, `AdoptionDumbbell`, `ProtocolArchitecture`, `PlanRoadmapBase`, `RoadmapMap`).
 - `src/data/research.ts`: single source of truth for all research brief figures, roles, plans, checklists, tooling, and glossary.
 - `src/data/roadmaps.ts`: structured `roadmap.sh` curricula (8 tracks + companion skill tracks).
+- `video/`: the launch video, a separate Remotion project (own `package.json`, lint and Prettier; root checks skip it). `npm run video` opens Studio, `npm run video:capture` re-records the site footage (needs `vite preview` on port 4173), `npm run video:render` renders it. Narration and music come from the ElevenLabs CLI via `video/scripts/`. Details in README "Launch video".
 - `src/index.css`: design tokens, Tailwind `@theme` tokens and scales (components are styled with utilities in JSX; no custom component classes), typography wrapping (`balance`/`pretty`), and animations.
 
 ## Content rules

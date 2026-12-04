@@ -16,7 +16,7 @@ import vo from "./vo.json";
 /** Frames from a scene's start to its narration line. */
 export const NARRATION_DELAY = 6;
 
-/** ElevenLabs voiceover for one scene (public/vo/<id>.mp3, made by narration.mjs). Silent until that file exists. */
+/** ElevenLabs voiceover for one scene (public/vo/<id>.mp3, made by scripts/narration.mjs). Silent until that file exists. */
 export const Narration: React.FC<{ id: string }> = ({ id }) => {
   if (!(id in vo)) return null;
   return (
@@ -30,7 +30,7 @@ const ease = Easing.bezier(0.16, 1, 0.3, 1);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /**
- * Background music (public/music.mp3, a 30 s seamless loop made by music.mjs), looped for the whole video.
+ * Background music (public/music.mp3, a 30 s seamless loop made by scripts/music.mjs), looped for the whole video.
  * It sits about 20 dB down under the narration and comes up in the pauses, with a fade in and out.
  */
 export const Music: React.FC<{ windows: [number, number][] }> = ({

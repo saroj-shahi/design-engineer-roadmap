@@ -1,13 +1,13 @@
 // Generates the background music bed with the ElevenLabs CLI into public/music.mp3.
 // The Music API needs a paid ElevenLabs plan, so this uses the sound-effects endpoint (free plan) to make a
 // 30 s seamless loop; the video repeats it under the narration (see <Music> in src/scenes.tsx).
-// Usage: node music.mjs   (ELEVENLABS_CLI: path to the CLI binary, if `npx @elevenlabs/cli` is not wanted)
+// Usage: npm run music   (ELEVENLABS_CLI: path to the CLI binary, if `npx @elevenlabs/cli` is not wanted)
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = dirname(fileURLToPath(import.meta.url));
+const root = join(dirname(fileURLToPath(import.meta.url)), ".."); // the video project folder
 const cli = process.env.ELEVENLABS_CLI ? [process.env.ELEVENLABS_CLI] : ["npx", "-y", "@elevenlabs/cli"];
 
 const prompt =

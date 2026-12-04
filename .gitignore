@@ -10,5 +10,3 @@ test-results/
 playwright-report/
 blob-report/
 
-# Launch video: raw screen capture (regenerate with `npm run capture` in brag-output/remotion)
-brag-output/blueprint/out/

@@ -1,6 +1,6 @@
 // Generates the voiceover with the ElevenLabs CLI (signed in via its Keychain credential), one MP3 per scene, into public/vo/.
-// Usage:  node narration.mjs            (all lines)
-//         node narration.mjs plan tick  (only these scenes)
+// Usage: npm run narration              (all lines)
+//        npm run narration -- plan tick  (only these scenes)
 // Optional: ELEVENLABS_VOICE_ID (default: Eric, "Smooth, Trustworthy"), ELEVENLABS_MODEL_ID, ELEVENLABS_CLI (path to the CLI binary).
 // Writes src/vo.json with each clip's length so the video only plays lines that exist, and so they can be fitted to their scenes.
 import { execFileSync } from "node:child_process";
@@ -21,7 +21,7 @@ const LINES = [
   { id: "end", max: 4.3, text: "Design Engineer Field Guide. Learn to ship what you design." },
 ];
 
-const root = dirname(fileURLToPath(import.meta.url));
+const root = join(dirname(fileURLToPath(import.meta.url)), ".."); // the video project folder
 const cli = process.env.ELEVENLABS_CLI ? [process.env.ELEVENLABS_CLI] : ["npx", "-y", "@elevenlabs/cli"];
 const voice = process.env.ELEVENLABS_VOICE_ID ?? "cjVigY5qzO86Huf0OWal";
 const model = process.env.ELEVENLABS_MODEL_ID ?? "eleven_multilingual_v2";
