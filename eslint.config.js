@@ -6,7 +6,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "playwright-report", "test-results", "blob-report", "public"] },
+  { ignores: ["dist", "node_modules", "playwright-report", "test-results", "blob-report", "public", "brag-output"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

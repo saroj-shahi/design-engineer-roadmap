@@ -26,6 +26,7 @@ A free, open-source guide for designers learning to code and growing into **Desi
 - [Getting started](#getting-started)
 - [Scripts](#scripts)
 - [Project structure](#project-structure)
+- [Launch video](#launch-video)
 - [Accessibility](#accessibility)
 - [Contributing](#contributing)
 - [License](#license)
@@ -146,10 +147,60 @@ npm run test:e2e
 │   │   └── roadmaps.ts  roadmap.sh curricula
 │   └── index.css        Design tokens and Tailwind theme
 ├── tests/e2e/           Playwright and axe tests
-└── docs/                Reviews and README screenshots
+├── docs/                Reviews and README screenshots
+└── brag-output/
+    ├── blueprint/       Playwright script that records the site footage for the launch video
+    └── remotion/        The launch video: a separate Remotion project
 ```
 
 For a deeper guide to the code, read [AGENTS.md](AGENTS.md). For the "Plum Dusk" design system (color tokens, type, icons and the visual QA checklist), read [DESIGN.md](DESIGN.md).
+
+## Launch video
+
+A 51-second launch video (1920×1080, 30 fps) lives in `brag-output/remotion`. It is a separate [Remotion](https://www.remotion.dev/) project with its own `package.json`, so it does not affect the site's build, lint or tests.
+
+It has three parts:
+
+- **Footage:** real screen recordings of the site (Start, Roles, Plan, ticking a topic, Library and My progress), recorded by `brag-output/blueprint/capture.mjs` against the production build.
+- **Narration:** nine voiceover lines made with [ElevenLabs](https://elevenlabs.io/) text-to-speech. The music ducks under each line.
+- **Music:** a 30-second ambient loop, also made with ElevenLabs, repeated for the length of the video.
+
+Each scene sits in a Plum Dusk frame with a label and a subtitle, so the video also works muted.
+
+Video-specific files, all in `brag-output/remotion`:
+
+| File | What it holds |
+| --- | --- |
+| `src/Composition.tsx` | Scene order, lengths (`SCENES`), footage timings, labels and subtitles |
+| `src/scenes.tsx` | The opening card, framed shots, end card, narration and music mix |
+| `narration.mjs` | The narration script; makes `public/vo/*.mp3` and `src/vo.json` |
+| `music.mjs` | The music prompt; makes `public/music.mp3` |
+
+To open the video in Remotion Studio:
+
+```bash
+# 1. Record the site footage (once, or after the site changes)
+npm run build && npx vite preview --port 4173 --strictPort &   # from the repo root
+cd brag-output/remotion
+npm install
+npm run capture        # records the site and writes public/capture.mp4
+
+# 2. Preview and edit
+npm run dev            # Remotion Studio at localhost:3000
+```
+
+| Command (in `brag-output/remotion`) | What it does |
+| --- | --- |
+| `npm run dev` | Open Remotion Studio |
+| `npm run capture` | Record the site footage (needs the preview server on port 4173) |
+| `npm run narration` | Regenerate the narration. Name scenes to redo only those, e.g. `npm run narration -- plan tick` |
+| `npm run music` | Regenerate the music loop |
+| `npm run render` | Render the final MP4 to `out/launch-video.mp4` |
+| `npm run lint` | ESLint and TypeScript for the video project |
+
+The narration and music are committed, so you only need ElevenLabs to change them. Both scripts use the [ElevenLabs CLI](https://www.npmjs.com/package/@elevenlabs/cli), which signs in once in the browser (`npx @elevenlabs/cli`) and needs no API key. Set `ELEVENLABS_VOICE_ID` to try another voice. On the free ElevenLabs plan the Music API is not available, so `music.mjs` uses the sound-effects endpoint to make a seamless loop.
+
+If you change a scene's length, update `durationInFrames` in `src/Root.tsx` to match. The comment there shows how it is worked out.
 
 ## Accessibility
 

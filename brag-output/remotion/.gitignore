@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Screen capture: regenerate with `npm run capture` (needs the site preview running on :4173).
+public/capture.mp4
